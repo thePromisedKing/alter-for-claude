@@ -64,6 +64,10 @@ You need Xcode or the Xcode Command Line Tools.
 
 The whole app is one file, [`main.swift`](main.swift). The icon is drawn in code by [`icon.swift`](icon.swift).
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 <sub>Alter is an independent project. It is not made by, affiliated with, or endorsed by Anthropic. Claude is a trademark of Anthropic.</sub>
