@@ -64,6 +64,10 @@ You need Xcode or the Xcode Command Line Tools.
 
 The whole app is one file, [`main.swift`](main.swift). The icon is drawn in code by [`icon.swift`](icon.swift).
 
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)
