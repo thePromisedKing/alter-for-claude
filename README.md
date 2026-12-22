@@ -4,7 +4,7 @@
 
 <h1 align="center">Alter</h1>
 
-<p align="center"><b>Run every Claude account side by side.</b><br>
+<p align="center"><b>Run multiple Claude accounts on one Mac, side by side.</b><br>
 A tiny macOS app that opens Claude Desktop signed in to the account you pick: work, personal, a client, each fully separate.</p>
 
 <p align="center">
