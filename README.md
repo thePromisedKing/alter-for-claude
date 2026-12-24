@@ -30,7 +30,7 @@ Claude Desktop signs in to one account at a time. Alter gives each account its o
 
 1. Install [Claude Desktop](https://claude.ai/download) if you haven't already.
 2. Download **Alter.dmg** from the [latest release](../../releases/latest), open it and drag **Alter** onto **Applications**.
-3. Open Alter. The first time, macOS says it can't verify the developer, because the app isn't notarized yet. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+3. Open Alter. The first time, macOS asks you to confirm an app downloaded from the internet. Click **Open**.
 
 ## How it works
 
@@ -59,6 +59,7 @@ You need Xcode or the Xcode Command Line Tools.
 ```sh
 ./build.sh            # builds build/Alter.app and dist/Alter.dmg
 ./build.sh install    # also installs it to ~/Applications
+./build.sh release    # maintainer: signs and notarizes the DMG for publishing
 ./selftest.sh         # checks name rules, running-instance detection and account creation (in a temporary home folder)
 ```
 

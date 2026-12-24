@@ -1,6 +1,9 @@
 #!/bin/sh
 # Builds "Alter.app" (Apple Silicon + Intel) and dist/Alter.dmg.
-# Usage: ./build.sh [install]   install also copies the app to ~/Applications.
+# Usage: ./build.sh [install|release]
+#   install   also copies the app to ~/Applications
+#   release   signs with a Developer ID and notarizes the DMG. Needs that certificate and,
+#             once: xcrun notarytool store-credentials alter
 set -e
 cd "$(dirname "$0")"
 APP="build/Alter.app"
@@ -30,13 +33,22 @@ cat > "$APP/Contents/Info.plist" <<EOF
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 EOF
-# ponytail: ad-hoc signature, other Macs need "Open Anyway" once; sign with a Developer ID + notarize to remove that
-codesign --force --sign - "$APP"
+if [ "$1" = release ]; then
+  codesign --force --options runtime --timestamp --sign "Developer ID Application" "$APP"
+else
+  codesign --force --sign - "$APP"  # ad-hoc: fine on this Mac, blocked by Gatekeeper on others
+fi
 
 mkdir build/dmg
 cp -R "$APP" build/dmg/
 ln -s /Applications build/dmg/Applications
 hdiutil create -quiet -volname "Alter" -srcfolder build/dmg -ov -format UDZO dist/Alter.dmg
+if [ "$1" = release ]; then
+  codesign --timestamp --sign "Developer ID Application" dist/Alter.dmg
+  xcrun notarytool submit dist/Alter.dmg --keychain-profile alter --wait
+  xcrun stapler staple dist/Alter.dmg  # fails if Apple rejected the DMG
+  spctl -a -vv -t open --context context:primary-signature dist/Alter.dmg
+fi
 echo "Built dist/Alter.dmg"
 
 if [ "$1" = install ]; then
